@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stephen Jackson — SJ Digital Media</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080808'/><text y='72' x='50' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='58' fill='%23c8f530'>SJ</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --off-black: #0f0f0f;
+    --panel: #141414;
+    --border: #222;
+    --text: #e8e4dc;
+    --muted: #888;
+    --accent: #c8f530;
+    --accent2: #f5a623;
+    --white: #f5f0e8;
+    --r2: "https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev";
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,245,48,0.4);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.2s, height 0.2s;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--accent);
+    padding: 10px 22px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 70% 40%, rgba(200,245,48,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(245,166,35,0.03) 0%, transparent 50%);
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 180px);
+    line-height: 0.88;
+    letter-spacing: -1px;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero-name .outline {
+    -webkit-text-stroke: 1px rgba(245,240,232,0.25);
+    color: transparent;
+  }
+  .hero-sub {
+    display: flex; align-items: center; gap: 32px;
+    margin-top: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  .hero-title strong { color: var(--text); font-weight: 500; }
+  .hero-divider {
+    width: 1px; height: 40px;
+    background: var(--border);
+  }
+  .hero-tags {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .hero-scroll {
+    position: absolute; right: 48px; bottom: 80px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+  .hero-scroll span {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    border-top: 1px solid var(--border);
+  }
+  .about-left {}
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .about-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .about-body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 520px;
+  }
+  .about-body p + p { margin-top: 20px; }
+  .about-right {
+    display: flex; flex-direction: column; justify-content: center; gap: 32px;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  }
+  .skill-item {
+    background: var(--panel);
+    padding: 20px 24px;
+    border-left: 2px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-item:hover { border-color: var(--accent); background: #1a1a1a; }
+  .skill-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .skill-desc {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .cert-badge {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 14px 20px;
+    width: fit-content;
+  }
+  .cert-badge .badge-icon {
+    font-size: 24px;
+  }
+  .cert-badge .badge-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text);
+  }
+  .cert-badge .badge-sub {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── SOFTWARE LOGOS ── */
+  .software-strip {
+    padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    background: #0a0a0a;
+    position: relative;
+  }
+  .software-strip::before,
+  .software-strip::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .software-strip::before { left: 0; background: linear-gradient(to right, #0a0a0a, transparent); }
+  .software-strip::after  { right: 0; background: linear-gradient(to left, #0a0a0a, transparent); }
+  .software-strip-inner {
+    padding: 0 48px;
+  }
+  .software-strip-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 18px 0 0 0;
+    display: block;
+    text-align: center;
+    opacity: 0.7;
+  }
+  .software-scroll {
+    display: flex; gap: 0; align-items: center;
+    animation: scrollLeft 60s linear infinite;
+    width: max-content;
+    padding: 12px 0 20px;
+  }
+  .software-scroll:hover { animation-play-state: paused; }
+  @keyframes scrollLeft {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .sw-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #3a3a3a;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.3s;
+    padding: 10px 28px;
+    position: relative;
+  }
+  .sw-item:hover { color: var(--accent); }
+  .sw-item.dot {
+    color: var(--accent) !important;
+    font-size: 8px;
+    padding: 10px 8px;
+    opacity: 0.4;
+  }
+
+  /* ── SECTION SHARED ── */
+  .portfolio-section {
+    padding: 100px 48px;
+    border-top: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 56px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1;
+    color: var(--white);
+  }
+  .section-title .num {
+    font-size: 0.35em;
+    color: var(--accent);
+    vertical-align: top;
+    margin-right: 8px;
+    font-family: 'Space Mono', monospace;
+  }
+  .section-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    padding-bottom: 8px;
+  }
+
+  /* ── VIDEO GRID ── */
+  .video-hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/7;
+    overflow: hidden;
+    margin-bottom: 3px;
+    background: var(--panel);
+    cursor: pointer;
+  }
+  .video-hero video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .video-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.8) 0%, transparent 50%);
+    display: flex; align-items: flex-end; padding: 40px 48px;
+    transition: background 0.3s;
+  }
+  .video-hero:hover .video-hero-overlay {
+    background: linear-gradient(to top, rgba(8,8,8,0.6) 0%, transparent 60%);
+  }
+  .video-hero-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .video-hero-info p {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+  .play-btn {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 72px; height: 72px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .play-btn::after {
+    content: '';
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent rgba(255,255,255,0.8);
+    margin-left: 4px;
+  }
+  .video-hero:hover .play-btn {
+    border-color: var(--accent);
+    background: rgba(200,245,48,0.15);
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+  .video-card {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: var(--panel);
+    cursor: pointer;
+  }
+  .video-card video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .video-card:hover video { transform: scale(1.04); }
+  .video-card-overlay {
+    position: absolute; inset: 0;
+    background: rgba(8,8,8,0.4);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .video-card:hover .video-card-overlay { opacity: 1; }
+  .video-card-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 16px 20px;
+    background: linear-gradient(to top, rgba(8,8,8,0.9), transparent);
+    transform: translateY(100%);
+    transition: transform 0.3s;
+  }
+  .video-card:hover .video-card-info { transform: translateY(0); }
+  .video-card-info h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .video-card-info span {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .small-play {
+    width: 44px; height: 44px;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .small-play::after {
+    content: '';
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 7px 0 7px 12px;
+    border-color: transparent transparent transparent white;
+    margin-left: 3px;
+  }
+
+  /* ── MOTION GRAPHICS ── */
+  .mg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+  }
+  .mg-card {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--panel);
+    cursor: pointer;
+  }
+  .mg-card.wide { grid-column: span 2; aspect-ratio: 2/1; }
+  .mg-card.tall { grid-row: span 2; aspect-ratio: 1/2; }
+  .mg-card video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .mg-card:hover video { transform: scale(1.05); }
+  .mg-card-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 12px 16px;
+    background: linear-gradient(to top, rgba(8,8,8,0.9), transparent);
+    transform: translateY(100%);
+    transition: transform 0.3s;
+  }
+  .mg-card:hover .mg-card-label { transform: translateY(0); }
+  .mg-card-label span {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .mg-card-label p {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  /* ── 3D / DESIGN ── */
+  .design-masonry {
+    columns: 3;
+    column-gap: 3px;
+  }
+  .design-item {
+    break-inside: avoid;
+    margin-bottom: 3px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--panel);
+  }
+  .design-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .design-item:hover img { transform: scale(1.04); }
+  .design-item-overlay {
+    position: absolute; inset: 0;
+    background: rgba(8,8,8,0);
+    transition: background 0.3s;
+    display: flex; align-items: flex-end; padding: 16px;
+  }
+  .design-item:hover .design-item-overlay {
+    background: rgba(8,8,8,0.5);
+  }
+  .design-item-label {
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .design-item:hover .design-item-label { opacity: 1; }
+
+  /* ── PHOTOS ── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+  .photo-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    background: var(--panel);
+  }
+  .photo-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    aspect-ratio: 3/2;
+  }
+  .photo-card:hover img { transform: scale(1.04); }
+  .photo-card:nth-child(1) { grid-column: span 2; }
+  .photo-card:nth-child(1) img { aspect-ratio: 16/7; }
+
+  /* ── LED BOARDS / CODE ── */
+  .code-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .code-card {
+    background: var(--panel);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    border-left: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .code-card:hover { border-color: var(--accent); }
+  .code-card.dark-card { background: #0a0f0a; border-left-color: var(--accent); }
+  .code-card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .code-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .code-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .tech-tags {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .tech-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .tech-tag.accent-tag {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .code-video {
+    margin-top: 24px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .code-video video {
+    width: 100%; display: block;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+  }
+  .code-card-full {
+    grid-column: span 2;
+    background: var(--panel);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    border-left: 2px solid var(--accent2);
+    transition: background 0.3s;
+  }
+  .code-card-full:hover { background: #1a1400; }
+  .code-card-full h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .code-card-full .code-card-label { color: var(--accent2); }
+  .sites-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .sites-list li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sites-list li::before {
+    content: '→';
+    color: var(--accent2);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    padding: 100px 48px;
+    border-top: 1px solid var(--border);
+  }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    margin-top: 56px;
+  }
+  .exp-left {}
+  .exp-right {}
+  .exp-item {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 32px;
+  }
+  .exp-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    padding-top: 4px;
+  }
+  .exp-role {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .exp-company {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .exp-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .stats-stack {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .stat-item {
+    background: var(--panel);
+    padding: 28px 32px;
+    border-left: 3px solid var(--accent);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 120px 48px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  .contact-left {}
+  .contact-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 120px);
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .contact-headline .green { color: var(--accent); }
+  .contact-info {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .contact-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-row-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    width: 80px;
+  }
+  .contact-row-value {
+    font-size: 16px;
+    color: var(--text);
+  }
+  .contact-row-value a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-row-value a:hover { color: var(--accent); }
+  .contact-right {}
+  .contact-form {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-field {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .form-field label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-field input:focus,
+  .form-field textarea:focus {
+    border-color: var(--accent);
+  }
+  .form-field textarea { height: 120px; }
+  .form-submit {
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .footer-links {
+    display: flex; gap: 24px;
+  }
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(8,8,8,0.97);
+    z-index: 200;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 48px;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox-inner {
+    max-width: 1100px; width: 100%;
+    position: relative;
+  }
+  .lightbox-close {
+    position: absolute; top: -40px; right: 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    cursor: pointer;
+    text-transform: uppercase;
+    background: none; border: none;
+    transition: color 0.2s;
+  }
+  .lightbox-close:hover { color: var(--accent); }
+  .lightbox-inner video,
+  .lightbox-inner img {
+    width: 100%;
+    display: block;
+    max-height: 80vh;
+    object-fit: contain;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    #hero { padding: 0 24px 60px; }
+    #about { grid-template-columns: 1fr; padding: 60px 24px; }
+    .portfolio-section { padding: 60px 24px; }
+    .video-grid { grid-template-columns: 1fr 1fr; }
+    .mg-grid { grid-template-columns: 1fr 1fr; }
+    .design-masonry { columns: 2; }
+    .code-grid { grid-template-columns: 1fr; }
+    .code-card-full { grid-column: span 1; grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; padding: 60px 24px; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .photo-grid { grid-template-columns: 1fr; }
+    .photo-card:nth-child(1) { grid-column: span 1; }
+  }
+
+  /* ── LOAD MORE ── */
+  .hidden-card { display: none !important; }
+  .hidden-card.shown { display: block !important; }
+  .video-card.hidden-card.shown { display: block !important; }
+  .mg-card.hidden-card.shown { display: block !important; }
+  .photo-card.hidden-card.shown { display: block !important; }
+  .design-item.hidden-card.shown { display: block !important; }
+  .load-more-wrap {
+    display: flex; justify-content: center;
+    margin-top: 24px;
+  }
+  .load-more-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--accent);
+    border: none;
+    padding: 14px 36px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .load-more-btn:hover { background: var(--white); }
+  .load-more-btn:active { transform: scale(0.97); }
+  .load-more-btn.all-loaded {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: default;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SJ<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#video">Video</a></li>
+    <li><a href="#motion">Motion</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#photo">Photo</a></li>
+    <li><a href="#code">Code</a></li>
+    <li><a href="#ai">AI</a></li>
+    <li><a href="#experience">Experience</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-grid"></div>
+  
+  <!-- MOTION GRAPHIC CANVAS -->
+  <canvas id="heroCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.55;"></canvas>
+
+  <div class="hero-eyebrow">Stephen Jackson — SJ Digital Media</div>
+  <div class="hero-name">
+    Creative<br>
+    <span class="outline">Director</span>
+  </div>
+  <div class="hero-sub">
+    <div class="hero-title">
+      <strong>Motion Graphics · Video · 3D · Web Dev</strong><br>
+      Pittsburgh, PA · Part 107 Certified Pilot
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-tags">
+      <span class="hero-tag">After Effects</span>
+      <span class="hero-tag">3ds Max</span>
+      <span class="hero-tag">Premiere Pro</span>
+      <span class="hero-tag">HTML / JS</span>
+      <span class="hero-tag">Photoshop</span>
+      <span class="hero-tag">Python</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal">
+    <div class="section-label">About</div>
+    <div class="about-headline">Director of<br>Video, Design<br>& Animation</div>
+    <div class="about-body">
+      <p>I've spent years building the full creative and technical stack at LevelUp Pickleball — from 3D architectural renders and motion graphics to live LED board systems running on custom HTML I coded myself, served via Cloudflare Workers and Firebase.</p>
+      <p>Previously, I supported the <strong>Pittsburgh Penguins</strong> through Daktronics Show Control and created graphics packages across every screen format in the arena. At Zoom Media, I operated their proprietary CMS across venue networks.</p>
+      <p>I'm looking for a senior creative role where design, tech, and motion collide. I own the full pipeline — concept through delivery.</p>
+    </div>
+  </div>
+  <div class="about-right reveal">
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-name">Motion Graphics</div>
+        <div class="skill-desc">After Effects · 2D/3D</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">3D Modeling</div>
+        <div class="skill-desc">3ds Max · Maya</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Video Production</div>
+        <div class="skill-desc">Premiere · Capture</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Photography</div>
+        <div class="skill-desc">Sports · Lifestyle</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Web Development</div>
+        <div class="skill-desc">HTML · JS · Python</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">LED Systems</div>
+        <div class="skill-desc">ViPlex · VNNOX · CMS</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Google Ads</div>
+        <div class="skill-desc">Meta · Analytics</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Drone / Aerial</div>
+        <div class="skill-desc">FAA Part 107</div>
+      </div>
+    </div>
+    <div class="cert-badge">
+      <div class="badge-icon">✈️</div>
+      <div>
+        <div class="badge-text">FAA Part 107 Certified</div>
+        <div class="badge-sub">Commercial Drone Pilot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARE STRIP -->
+<div class="software-strip">
+  <span class="software-strip-label">Software &amp; Platforms</span>
+  <div style="overflow:hidden">
+    <div class="software-scroll" id="swScroll">
+      <span class="sw-item">After Effects</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Premiere Pro</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">3ds Max</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Maya</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Photoshop</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Illustrator</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">InDesign</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Lightroom</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Audition</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Python</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">HTML / CSS / JS</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Firebase</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Cloudflare Workers</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">GitHub</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">AWS</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Google Ads</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Meta Ads</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">ViPlex Express</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">VNNOX</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Daktronics Show Control</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Runway Gen-3</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">DALL·E 3</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Claude AI</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Nano Banana Pro</span>
+      <span class="sw-item dot">◆</span>
+      <!-- repeat for seamless loop -->
+      <span class="sw-item">After Effects</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Premiere Pro</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">3ds Max</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Maya</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Photoshop</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Illustrator</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">InDesign</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Lightroom</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Audition</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Python</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">HTML / CSS / JS</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Firebase</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Cloudflare Workers</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">GitHub</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">AWS</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Google Ads</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Meta Ads</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">ViPlex Express</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">VNNOX</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Daktronics Show Control</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Runway Gen-3</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">DALL·E 3</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Claude AI</span>
+      <span class="sw-item dot">◆</span>
+      <span class="sw-item">Nano Banana Pro</span>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO SECTION -->
+<section class="portfolio-section" id="video">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">01 — Video Production</div>
+      <div class="section-title"><span class="num">01</span>Video</div>
+    </div>
+    <div class="section-count">Videography / Edited</div>
+  </div>
+
+  <!-- Hero video -->
+  <div class="video-hero reveal" onclick="openLightbox('video', 'Videos/Demo%20Reels/Video%20Demo%20Reel.mp4')">
+    <video autoplay muted loop playsinline>
+      <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Demo%20Reels/Video%20Demo%20Reel.mp4" type="video/mp4">
+    </video>
+    <div class="video-hero-overlay">
+      <div class="video-hero-info">
+        <h3>Video Demo Reel</h3>
+        <p>LevelUp Pickleball · Camps · Events · Instructional</p>
+      </div>
+    </div>
+    <div class="play-btn"></div>
+  </div>
+
+  <div class="video-grid" style="margin-top:3px">
+    <div class="video-card reveal" onclick="openLightbox('video', 'Videos/Videography/07National%20championship%20Highlight%20Video_1.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/07National%20championship%20Highlight%20Video_1.mp4" type="video/mp4">
+      </video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Highlight</span><h4>National Championship</h4></div>
+    </div>
+    <div class="video-card reveal" onclick="openLightbox('video', 'Videos/Videography/02.1Laila.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/02.1Laila.mp4" type="video/mp4">
+      </video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Feature</span><h4>Player Profile — Laila</h4></div>
+    </div>
+    <div class="video-card reveal" onclick="openLightbox('video', 'Videos/Videography/04LevelUp%20Video.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/04LevelUp%20Video.mp4" type="video/mp4">
+      </video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Brand Video</span><h4>LevelUp Club</h4></div>
+    </div>
+    <div class="video-card reveal" onclick="openLightbox('video', 'Videos/Videography/02Black%20Friday%20Video.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/02Black%20Friday%20Video.mp4" type="video/mp4">
+      </video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Promo</span><h4>Black Friday</h4></div>
+    </div>
+    <div class="video-card reveal" onclick="openLightbox('video', 'Videos/Videography/10Serving%20Drill.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/10Serving%20Drill.mp4" type="video/mp4">
+      </video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Instructional</span><h4>Serving Drill</h4></div>
+    </div>
+    <div class="video-card reveal" onclick="openLightbox('video', 'Videos/Videography/16Ethos%20.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/16Ethos%20.mp4" type="video/mp4">
+      </video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Brand</span><h4>Ethos Film</h4></div>
+    </div>
+
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/01DUPR Ratings.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/01DUPR%20Ratings.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>DUPR</span><h4>DUPR Ratings</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/03April 17th Update.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/03April%2017th%20Update.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Update</span><h4>April Update</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/05Mid May Video.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/05Mid%20May%20Video.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Update</span><h4>Mid May Video</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/06moving up a level.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/06moving%20up%20a%20level.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Feature</span><h4>Moving Up a Level</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/08Paddle .mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/08Paddle%20.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Product</span><h4>Paddle</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/09June Update .mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/09June%20Update%20.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Update</span><h4>June Update</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/11Ball Machine new.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/11Ball%20Machine%20new.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Instructional</span><h4>Ball Machine</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/12Pros 2.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/12Pros%202.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Feature</span><h4>Pros Vol. 2</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/13City Game_V_01.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/13City%20Game_V_01.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Event</span><h4>City Game</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/15Christmas Video mp4.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/15Christmas%20Video%20mp4.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Promo</span><h4>Christmas Video</h4></div>
+    </div>
+    <div class="video-card hidden-card" onclick="openLightbox('video','Videos/Videography/17Logos .mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Videography/17Logos%20.mp4" type="video/mp4"></video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>Brand</span><h4>Logos</h4></div>
+    </div>
+  <div class="load-more-wrap" id="lm-wrap-video">
+    <button class="load-more-btn" onclick="loadMore('video')">+ Load More Videos</button>
+  </div>
+  </div>
+</section>
+
+<!-- MOTION GRAPHICS -->
+<section class="portfolio-section" id="motion">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">02 — Motion Graphics & Animation</div>
+      <div class="section-title"><span class="num">02</span>Motion</div>
+    </div>
+    <div class="section-count">2D / 3D / After Effects</div>
+  </div>
+
+  <!-- Motion demo reel hero -->
+  <div class="video-hero reveal" style="aspect-ratio:16/8; margin-bottom:3px" onclick="openLightbox('video', 'Videos/Demo%20Reels/Demoreel%20motiongraphics.mp4')">
+    <video autoplay muted loop playsinline>
+      <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Demo%20Reels/Demoreel%20motiongraphics.mp4" type="video/mp4">
+    </video>
+    <div class="video-hero-overlay">
+      <div class="video-hero-info">
+        <h3>Motion Graphics Demo Reel</h3>
+        <p>3D Animation · Broadcast Graphics · Promotional Content</p>
+      </div>
+    </div>
+    <div class="play-btn"></div>
+  </div>
+
+  <div class="mg-grid">
+    <div class="mg-card wide reveal" onclick="openLightbox('video', 'Videos/Motion%20Graphics/03LevelUp%20App%20Video%20new.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/03LevelUp%20App%20Video%20new.mp4" type="video/mp4">
+      </video>
+      <div class="mg-card-label"><span>App Promo</span><p>LevelUp Training App</p></div>
+    </div>
+    <div class="mg-card reveal" onclick="openLightbox('video', 'Videos/3d/01Template%20intro%20.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/3d/01Template%20intro%20.mp4" type="video/mp4">
+      </video>
+      <div class="mg-card-label"><span>3D Animation</span><p>Template Intro</p></div>
+    </div>
+    <div class="mg-card reveal" onclick="openLightbox('video', 'Videos/3d/02Paddle%2019.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/3d/02Paddle%2019.mp4" type="video/mp4">
+      </video>
+      <div class="mg-card-label"><span>3D Product</span><p>Paddle Ad</p></div>
+    </div>
+    <div class="mg-card reveal" onclick="openLightbox('video', 'Videos/Motion%20Graphics/04Membership%20Video.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/04Membership%20Video.mp4" type="video/mp4">
+      </video>
+      <div class="mg-card-label"><span>Promo</span><p>Membership Video</p></div>
+    </div>
+    <div class="mg-card reveal" onclick="openLightbox('video', 'Videos/Motion%20Graphics/07Pickleball%20mag.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/07Pickleball%20mag.mp4" type="video/mp4">
+      </video>
+      <div class="mg-card-label"><span>Magazine</span><p>Pickleball Magazine</p></div>
+    </div>
+    <div class="mg-card wide reveal" onclick="openLightbox('video', 'Videos/Motion%20Graphics/05Meet%20the%20Pros%20Update%20.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/05Meet%20the%20Pros%20Update%20.mp4" type="video/mp4">
+      </video>
+      <div class="mg-card-label"><span>Broadcast</span><p>Meet the Pros</p></div>
+    </div>
+    <div class="mg-card reveal" onclick="openLightbox('video', 'Videos/3d/Rolex%20upscaled.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/3d/Rolex%20upscaled.mp4" type="video/mp4">
+      </video>
+      <div class="mg-card-label"><span>3D Product</span><p>Rolex — Product Render</p></div>
+    </div>
+    <div class="mg-card reveal" onclick="openLightbox('video', 'Videos/Motion%20Graphics/Ad%20reel.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/Ad%20reel.mp4" type="video/mp4">
+      </video>
+      <div class="mg-card-label"><span>Reel</span><p>Ad Reel</p></div>
+    </div>
+
+    <div class="mg-card hidden-card" onclick="openLightbox('video','Videos/Motion Graphics/06May_June Pickleball Issue .mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/06May_June%20Pickleball%20Issue%20.mp4" type="video/mp4"></video>
+      <div class="mg-card-label"><span>Magazine</span><p>May/June Issue</p></div>
+    </div>
+    <div class="mg-card hidden-card" onclick="openLightbox('video','Videos/Motion Graphics/08Pickleball.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/08Pickleball.mp4" type="video/mp4"></video>
+      <div class="mg-card-label"><span>Motion</span><p>Pickleball</p></div>
+    </div>
+    <div class="mg-card hidden-card" onclick="openLightbox('video','Videos/Motion Graphics/091920_Matchup_.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/091920_Matchup_.mp4" type="video/mp4"></video>
+      <div class="mg-card-label"><span>Broadcast</span><p>1920 Matchup</p></div>
+    </div>
+    <div class="mg-card hidden-card" onclick="openLightbox('video','Videos/Motion Graphics/10Platformtennis.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/10Platformtennis.mp4" type="video/mp4"></video>
+      <div class="mg-card-label"><span>Promo</span><p>Platform Tennis</p></div>
+    </div>
+    <div class="mg-card hidden-card" onclick="openLightbox('video','Videos/Motion Graphics/11intro finshed.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/11intro%20finshed.mp4" type="video/mp4"></video>
+      <div class="mg-card-label"><span>Intro</span><p>Intro Finished</p></div>
+    </div>
+    <div class="mg-card hidden-card" onclick="openLightbox('video','Videos/Motion Graphics/Club Ad.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Motion%20Graphics/Club%20Ad.mp4" type="video/mp4"></video>
+      <div class="mg-card-label"><span>Ad</span><p>Club Ad</p></div>
+    </div>
+    <div class="mg-card hidden-card" onclick="openLightbox('video','Videos/3d/03Paddle Final.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/3d/03Paddle%20Final.mp4" type="video/mp4"></video>
+      <div class="mg-card-label"><span>3D Product</span><p>Paddle Final</p></div>
+    </div>
+    <div class="mg-card hidden-card" onclick="openLightbox('video','Videos/3d/04Bike.mp4')">
+      <video autoplay muted loop playsinline><source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/3d/04Bike.mp4" type="video/mp4"></video>
+      <div class="mg-card-label"><span>3D</span><p>Bike Render</p></div>
+    </div>
+  <div class="load-more-wrap" id="lm-wrap-motion">
+    <button class="load-more-btn" onclick="loadMore('motion')">+ Load More</button>
+  </div>
+  </div>
+</section>
+
+<!-- 3D / DESIGN SECTION -->
+<section class="portfolio-section" id="design">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">03 — 3D Modeling & Design</div>
+      <div class="section-title"><span class="num">03</span>Design</div>
+    </div>
+    <div class="section-count">3D Renders · 2D Graphics · Architectural</div>
+  </div>
+
+  <div class="design-masonry reveal">
+    <div class="design-item" onclick="openLightbox('img', 'Designs%203d%20images/LevelUp_Facility_parkingLot__perspShape_beauty_filtered.0001....webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/LevelUp_Facility_parkingLot__perspShape_beauty_filtered.0001....webp" alt="LevelUp Facility" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D · LevelUp Facility</div></div>
+    </div>
+    <div class="design-item" onclick="openLightbox('img', 'Designs%203d%20images/Patio%20.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Patio%20.webp" alt="Patio Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D · Outdoor Patio</div></div>
+    </div>
+    <div class="design-item" onclick="openLightbox('img', 'Designs%203d%20images/Man%20and%20Women%20indoors.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Man%20and%20Women%20indoors.webp" alt="Indoor Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D · Character Animation</div></div>
+    </div>
+    <div class="design-item" onclick="openLightbox('img', 'Designs%203d%20images/PNNG%20HBY.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/PNNG%20HBY.webp" alt="PNNG Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">Design</div></div>
+    </div>
+    <div class="design-item" onclick="openLightbox('img', 'Designs%203d%20images/Simulator%20Room%20%231.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Simulator%20Room%20%231.webp" alt="Simulator Room" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D · Simulator Room</div></div>
+    </div>
+    <div class="design-item" onclick="openLightbox('img', 'Designs%203d%20images/Simulator%20Room%20%232.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Simulator%20Room%20%232.webp" alt="Simulator Room 2" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D · Simulator Alt View</div></div>
+    </div>
+    <div class="design-item" onclick="openLightbox('img', 'designs%202d%20images/Ad%20LevelUp%20CO.png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/Ad%20LevelUp%20CO.png" alt="LevelUp Ad" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D · Ad Design</div></div>
+    </div>
+    <div class="design-item" onclick="openLightbox('img', 'designs%202d%20images/11_03_Bobblehead%20Games(1).png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/11_03_Bobblehead%20Games(1).png" alt="Penguins Bobblehead" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D · Penguins Graphics</div></div>
+    </div>
+    <div class="design-item" onclick="openLightbox('img', 'designs%202d%20images/11_21_Superheronight%20.png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/11_21_Superheronight%20.png" alt="Superhero Night" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D · Penguins Superhero Night</div></div>
+    </div>
+
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/00 2.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/00%202.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/05 (1).webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/05%20%281%29.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/05.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/05.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/2.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/2.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/3.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/3.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/4.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/4.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/CecilVer_4__perspShape_beauty_filtered.0007.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/CecilVer_4__perspShape_beauty_filtered.0007.webp" alt="3D · Character" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D · Character</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/New png.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/New%20png.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/Screen Shot 2020-05-11 at 2.34.57 PM.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Screen%20Shot%202020-05-11%20at%202.34.57%20PM.webp" alt="3D · Early Work" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D · Early Work</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/Screenshot 2024-08-05 at 4.08.15 PM.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Screenshot%202024-08-05%20at%204.08.15%20PM.webp" alt="3D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/Screenshot 2024-08-05 at 4.08.27 PM (1).webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Screenshot%202024-08-05%20at%204.08.27%20PM%20%281%29.webp" alt="3D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/Screenshot 2024-08-05 at 4.08.27 PM.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Screenshot%202024-08-05%20at%204.08.27%20PM.webp" alt="3D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/Screenshot 2024-08-05 at 4.08.47 PM (1).webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Screenshot%202024-08-05%20at%204.08.47%20PM%20%281%29.webp" alt="3D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/Screenshot 2024-08-05 at 4.08.47 PM.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Screenshot%202024-08-05%20at%204.08.47%20PM.webp" alt="3D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/Screenshot 2024-08-05 at 4.08.59 PM.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Screenshot%202024-08-05%20at%204.08.59%20PM.webp" alt="3D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/Splash__perspShape_beauty_filtered.0001.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/Splash__perspShape_beauty_filtered.0001.webp" alt="3D · Splash" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D · Splash</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/new 022.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/new%20022.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/new 1-2 new.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/new%201-2%20new.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/new 2 (1).webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/new%202%20%281%29.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/new 2.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/new%202.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/new 4 new.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/new%204%20new.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/new.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/new.webp" alt="3D Render" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Render</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','Designs 3d images/test 3.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Designs%203d%20images/test%203.webp" alt="3D Test" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">3D Test</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/10_11_RMU Thank You.png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/10_11_RMU%20Thank%20You.png" alt="2D · RMU" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D · RMU</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/11_21_Upcoming Home Games.png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/11_21_Superheronight%20.png" alt="2D · Penguins" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D · Penguins</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/June 18.png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/June%2018.png" alt="2D · June 18" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D · June 18</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/Screenshot 2025-12-01 at 12.25.12 PM (1).png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/Screenshot%202025-12-01%20at%2012.25.12%20PM%20%281%29.png" alt="2D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/Screenshot 2025-12-01 at 12.25.12 PM.png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/Screenshot%202025-12-01%20at%2012.25.12%20PM.png" alt="2D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/Screenshot 2025-12-01 at 12.34.24 PM.png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/Screenshot%202025-12-01%20at%2012.34.24%20PM.png" alt="2D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/Screenshot 2025-12-01 at 12.36.28 PM.png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/Screenshot%202025-12-01%20at%2012.36.28%20PM.png" alt="2D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/Untitled (10).png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/Untitled%20%2810%29.png" alt="2D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/Untitled (6) (1).png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/Untitled%20%286%29%20%281%29.png" alt="2D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/Untitled (65).png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/Untitled%20%2865%29.png" alt="2D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D Design</div></div>
+    </div>
+    <div class="design-item hidden-card" onclick="openLightbox('img','designs 2d images/Untitled (7).png')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/designs%202d%20images/Untitled%20%287%29.png" alt="2D Design" loading="lazy">
+      <div class="design-item-overlay"><div class="design-item-label">2D Design</div></div>
+    </div>
+  <div class="load-more-wrap" id="lm-wrap-design">
+    <button class="load-more-btn" onclick="loadMore('design')">+ Load More Designs</button>
+  </div>
+  </div>
+</section>
+
+<!-- PHOTOGRAPHY -->
+<section class="portfolio-section" id="photo">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">04 — Photography</div>
+      <div class="section-title"><span class="num">04</span>Photo</div>
+    </div>
+    <div class="section-count">Sports · Lifestyle · Models</div>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-card reveal" onclick="openLightbox('img', 'Sports%20Photos/A7402476.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Sports%20Photos/A7402476.webp" alt="Sports Photo" loading="lazy">
+    </div>
+    <div class="photo-card reveal" onclick="openLightbox('img', 'Sports%20Photos/DSC_5281.JPG.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Sports%20Photos/DSC_5281.JPG.webp" alt="Sports Photo" loading="lazy">
+    </div>
+    <div class="photo-card reveal" onclick="openLightbox('img', 'Sports%20Photos/DSC_3582.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Sports%20Photos/DSC_3582.webp" alt="Sports Photo" loading="lazy">
+    </div>
+    <div class="photo-card reveal" onclick="openLightbox('img', 'Sports%20Photos/DSC_9453.JPG.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Sports%20Photos/DSC_9453.JPG.webp" alt="Sports Photo" loading="lazy">
+    </div>
+    <div class="photo-card reveal" onclick="openLightbox('img', 'Sports%20Photos/Wayne_Lisa-7403323.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Sports%20Photos/Wayne_Lisa-7403323.webp" alt="Portrait" loading="lazy">
+    </div>
+    <div class="photo-card reveal" onclick="openLightbox('img', 'photo%20Models/A7407405.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407405.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card reveal" onclick="openLightbox('img', 'photo%20Models/A7407667.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407667.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card reveal" onclick="openLightbox('img', 'photo%20Models/A7407416.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407416.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card reveal" onclick="openLightbox('img', 'Sports%20Photos/DSC_8059.JPG.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Sports%20Photos/DSC_8059.JPG.webp" alt="Sports Photo" loading="lazy">
+    </div>
+
+    <div class="photo-card hidden-card" onclick="openLightbox('img','Sports Photos/A7402079.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Sports%20Photos/A7402079.webp" alt="Sports Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','Sports Photos/DSC_3132.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Sports%20Photos/DSC_3132.webp" alt="Sports Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','Sports Photos/DSC_9903.JPG.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Sports%20Photos/DSC_9903.JPG.webp" alt="Sports Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7406962.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7406962.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7406973.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7406973.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7407320.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407320.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7407349.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407349.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7407424.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407424.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7407613.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407613.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7407647.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407647.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7407706.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407706.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7407736-Enhanced-NR.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407736-Enhanced-NR.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7407837_edited.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407837_edited.webp" alt="Model Photo" loading="lazy">
+    </div>
+    <div class="photo-card hidden-card" onclick="openLightbox('img','photo Models/A7407969.webp')">
+      <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/photo%20Models/A7407969.webp" alt="Model Photo" loading="lazy">
+    </div>
+  <div class="load-more-wrap" id="lm-wrap-photo">
+    <button class="load-more-btn" onclick="loadMore('photo')">+ Load More Photos</button>
+  </div>
+  </div>
+</section>
+
+<!-- CODE / LED / SYSTEMS -->
+<section class="portfolio-section" id="code">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">05 — Web Development & LED Systems</div>
+      <div class="section-title"><span class="num">06</span>Code</div>
+    </div>
+    <div class="section-count">HTML · JS · Python · Cloudflare</div>
+  </div>
+
+  <div class="code-grid">
+    <div class="code-card dark-card reveal" style="padding:0;overflow:hidden;display:flex;flex-direction:column;grid-column:span 2;">
+
+      <!-- Header -->
+      <div style="padding:32px 40px 24px;display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap;border-bottom:1px solid #1a1a1a;">
+        <div style="flex:1;min-width:260px;">
+          <div class="code-card-label">Live Interactive Demo</div>
+          <h3 style="margin-bottom:12px;">Scoreboard + Controller System</h3>
+          <p style="margin-bottom:20px;max-width:600px;font-size:14px;line-height:1.7;color:var(--muted);">Built for all 16 courts at LevelUp. The LED board shows the scoreboard or scorebug view — scores sync instantly via Firebase. Use the controller on the right to update scores, or scan the QR code to control it from your phone.</p>
+          <div class="tech-tags">
+            <span class="tech-tag accent-tag">Firebase Realtime DB</span>
+            <span class="tech-tag accent-tag">HTML / JS</span>
+            <span class="tech-tag">Cloudflare Workers</span>
+            <span class="tech-tag">NovaStar TB1-4G</span>
+            <span class="tech-tag">GitHub Pages</span>
+          </div>
+        </div>
+
+        <!-- Step instructions -->
+        <div style="display:flex;flex-direction:column;gap:12px;min-width:240px;">
+          <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">How to use</div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);line-height:1;flex-shrink:0;">1</div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.5;">Click <strong style="color:var(--text);">Scoreboard</strong> or <strong style="color:var(--text);">Scorebug</strong> in the controller to switch the display view</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);line-height:1;flex-shrink:0;">2</div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.5;">Hit <strong style="color:var(--text);">+</strong> or <strong style="color:var(--text);">−</strong> to update scores — the display updates instantly</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);line-height:1;flex-shrink:0;">3</div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.5;">Scan the QR code to open the controller on your phone and control it live</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main split: Display + Controller -->
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;">
+
+        <!-- DISPLAY — full height, scrollable -->
+        <div style="position:relative;background:#000;overflow:hidden;border-right:1px solid #1a1a1a;">
+          <div style="position:absolute;top:10px;left:14px;z-index:10;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(200,245,48,0.7);">&#9679; LED BOARD DISPLAY</div>
+          <iframe
+            id="scoreDisplay"
+            src="https://stephenrockwellmedia.github.io/Demo-Court-Scoreboard-/"
+            style="width:100%;height:700px;border:none;display:block;"
+            scrolling="yes">
+          </iframe>
+        </div>
+
+        <!-- RIGHT COLUMN: Controller + QR -->
+        <div style="display:flex;flex-direction:column;">
+
+          <!-- Controller -->
+          <div style="position:relative;flex:1;background:#0d0d0d;overflow:hidden;">
+            <div style="position:absolute;top:10px;left:14px;z-index:10;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,166,35,0.8);">&#128241; CONTROLLER</div>
+            <div id="controllerShield" style="position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);cursor:pointer;" onclick="activateScoreboard()">
+              <div style="text-align:center;">
+                <div style="font-size:32px;margin-bottom:10px;">&#128070;</div>
+                <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.7);">Click to Interact</div>
+                <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.35);margin-top:6px;">Then use Scoreboard / Scorebug buttons</div>
+              </div>
+            </div>
+            <iframe
+              id="scoreController"
+              src="https://stephenrockwellmedia.github.io/Demo-Court-Scoreboard-/controller_demo.html"
+              style="width:100%;height:480px;border:none;display:block;pointer-events:none;"
+              scrolling="yes">
+            </iframe>
+          </div>
+
+          <!-- QR Code panel -->
+          <div style="background:#0a0f0a;border-top:1px solid #1a1a1a;padding:24px 28px;display:flex;align-items:center;gap:20px;">
+            <img src="https://raw.githubusercontent.com/stephenrockwellmedia/Demo-Court-Scoreboard-/main/qrcode.png"
+              alt="QR Code - Scan to control"
+              style="width:100px;height:100px;object-fit:contain;background:white;padding:6px;flex-shrink:0;"
+              onerror="this.parentElement.querySelector('.qr-fallback').style.display='flex';this.style.display='none'">
+            <div class="qr-fallback" style="display:none;width:100px;height:100px;background:white;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:#000;text-align:center;padding:8px;">QR Code</div>
+            <div>
+              <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;">&#128247; Scan to Control on Your Phone</div>
+              <div style="font-size:13px;color:var(--muted);line-height:1.6;">Open the controller on any phone. Changes sync live to the display — same as the real LED boards at LevelUp.</div>
+              <a href="https://stephenrockwellmedia.github.io/Demo-Court-Scoreboard-/controller_demo.html" target="_blank" style="display:inline-block;margin-top:10px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(200,245,48,0.3);padding-bottom:2px;">Open Controller ↗</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="code-card dark-card reveal">
+      <div class="code-card-label">Live System</div>
+      <h3>16-Court LED Board System</h3>
+      <p>Built 16 live LED boards that pull real-time court booking data from CourtReserve's API via a custom Cloudflare Worker. Color-coded skill levels, countdown timers, and "up next" data — all driven by HTML I wrote from scratch, served via GitHub Pages.</p>
+      <div class="tech-tags">
+        <span class="tech-tag accent-tag">HTML / JS</span>
+        <span class="tech-tag accent-tag">Cloudflare Workers</span>
+        <span class="tech-tag">Firebase</span>
+        <span class="tech-tag">CourtReserve API</span>
+        <span class="tech-tag">GitHub Pages</span>
+        <span class="tech-tag">NovaStar TB1-4G</span>
+      </div>
+      <div class="code-video" style="margin-top:24px;">
+        <img src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/HTML%20CODE/screeninfo.png" alt="Screen info" style="width:100%;display:block;" loading="lazy">
+      </div>
+    </div>
+
+    <div class="code-card reveal" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="padding:32px 40px 24px;">
+        <div class="code-card-label">Multi-Format Design</div>
+        <h3 style="margin-bottom:12px;">Aspect Ratios & Screen Formats</h3>
+        <p style="margin-bottom:20px;font-size:14px;line-height:1.75;color:var(--muted);">From the Penguins' halo ribbon boards to 800×1400 gym displays to 400×800 LED boards at LevelUp — I design and adapt motion graphics across any screen size or aspect ratio. I know ProRes vs MP4 tradeoffs, export optimization, and how to monitor CPU/player performance for smooth playback across different media systems.</p>
+        <div class="tech-tags">
+          <span class="tech-tag accent-tag">ProRes</span>
+          <span class="tech-tag accent-tag">MP4</span>
+          <span class="tech-tag">Multi-Aspect Ratio</span>
+          <span class="tech-tag">Export Optimization</span>
+          <span class="tech-tag">LED Playback</span>
+        </div>
+      </div>
+      <div style="flex:1;overflow:hidden;border-top:1px solid #1a1a1a;">
+        <video autoplay muted loop playsinline style="width:100%;display:block;object-fit:cover;">
+          <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/LED%20BOARD%20PAGE/Videos.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <div class="code-card reveal" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
+      <div style="padding:32px 40px 24px;">
+        <div class="code-card-label">Interactive App — Live Demo</div>
+        <h3 style="margin-bottom:12px;">iPad Check-In Kiosk</h3>
+        <p style="margin-bottom:20px;">A CourtReserve-integrated kiosk for member check-ins. Custom Cloudflare Worker handles member lookups and bypasses CORS. Built for touchscreen iPad use — click the demo to interact.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">HTML / JS</span>
+          <span class="tech-tag">Cloudflare Workers</span>
+          <span class="tech-tag">CourtReserve API</span>
+          <span class="tech-tag accent-tag">iPad / Touch UI</span>
+        </div>
+      </div>
+      <div style="position:relative; background:#111; flex:1; min-height:420px; display:flex; align-items:center; justify-content:center; padding:20px 40px 32px;">
+        <div style="position:relative; width:100%; max-width:480px; background:#1a1a1a; border-radius:28px; border:2px solid #333; box-shadow:0 0 0 1px #111,0 24px 60px rgba(0,0,0,0.6); overflow:hidden;">
+          <div style="background:#111; height:14px; display:flex; align-items:center; justify-content:center;">
+            <div style="width:60px; height:4px; background:#2a2a2a; border-radius:2px;"></div>
+          </div>
+          <div style="position:relative; width:100%; aspect-ratio:4/3; overflow:hidden;">
+            <iframe id="kioskFrame" src="https://stephenrockwellmedia.github.io/iPad-Kiosk/" style="width:100%;height:100%;border:none;display:block;pointer-events:none;" scrolling="yes"></iframe>
+            <div id="kioskShield" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.55);cursor:pointer;" onclick="activateKiosk()">
+              <div style="text-align:center;">
+                <div style="font-size:32px;margin-bottom:8px;">👆</div>
+                <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.6);">Click to Interact</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#111; height:10px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-card reveal" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="padding:32px 40px 24px;">
+        <div class="code-card-label">Content Management Systems</div>
+        <h3 style="margin-bottom:12px;">CMS & Broadcast Systems</h3>
+        <p style="margin-bottom:20px;font-size:14px;line-height:1.75;color:var(--muted);">Worked with Daktronics Show Control while supporting the Pittsburgh Penguins, managing content across fascias, halos, and puck boards arena-wide. At LevelUp, I use ViPlex Express and VNNOX to schedule and publish content to all 16 NovaStar LED boards. At Zoom Media, I operated their proprietary CMS across venue networks.</p>
+        <div class="tech-tags">
+          <span class="tech-tag accent-tag">ViPlex Express</span>
+          <span class="tech-tag accent-tag">VNNOX</span>
+          <span class="tech-tag">Daktronics Show Control</span>
+          <span class="tech-tag">Zoom Media CMS</span>
+          <span class="tech-tag">NovaStar TB1-4G</span>
+          <span class="tech-tag">ProRes / MP4</span>
+        </div>
+      </div>
+      <div style="border-top:1px solid #1a1a1a;overflow:hidden;">
+        <video autoplay muted loop playsinline style="width:100%;display:block;">
+          <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/LED%20BOARD%20PAGE/Blured.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+
+
+    <div class="code-card-full reveal">
+      <div>
+        <div class="code-card-label">Web Development</div>
+        <h3>Websites Built</h3>
+        <p>Full websites designed, developed, and deployed — from Wix Studio to custom HTML sites on Netlify and GitHub Pages. I own every step: copy, design, dev, analytics, and hosting.</p>
+        <div class="tech-tags" style="margin-top:16px">
+          <span class="tech-tag" style="border-color:var(--accent2);color:var(--accent2)">Netlify</span>
+          <span class="tech-tag" style="border-color:var(--accent2);color:var(--accent2)">GitHub Pages</span>
+          <span class="tech-tag">Wix Studio</span>
+          <span class="tech-tag">Google Analytics</span>
+          <span class="tech-tag">Cloudinary</span>
+          <span class="tech-tag">Formspree</span>
+        </div>
+      </div>
+      <div>
+        <ul class="sites-list">
+          <li>LevelUp Pickleball Club — leveluppickleballclub.com</li>
+          <li>Rockwell Film & Photo — rockwellfilmandphoto.com</li>
+          <li>Georgetown Oaks Wedding Venue</li>
+          <li>16-Court Live Display Dashboard (GitHub Pages)</li>
+          <li>CourtCast — SaaS Display Product for Sports Facilities</li>
+          <li>iPad Check-In Kiosk System</li>
+          <li>Ad Rotation System for 16 NovaStar LED Boards</li>
+        </ul>
+      </div>
+    </div>
+
+</section>
+
+<!-- AI CREATIONS -->
+<section class="portfolio-section" id="ai">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">05 — AI Video Creations</div>
+      <div class="section-title"><span class="num">05</span>AI</div>
+    </div>
+    <div class="section-count">AI-Generated · Animated · Experimental</div>
+  </div>
+
+  <!-- Hero — Benaiah -->
+  <div class="video-hero reveal" style="aspect-ratio:16/8;margin-bottom:3px" onclick="openLightbox('video','Videos/Ai/Benaiah.mp4')">
+    <video autoplay muted loop playsinline>
+      <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Ai/Benaiah.mp4" type="video/mp4">
+    </video>
+    <div class="video-hero-overlay">
+      <div class="video-hero-info">
+        <h3>Benaiah</h3>
+        <p>AI-Generated Biblical Narrative · Character Animation</p>
+      </div>
+    </div>
+    <div class="play-btn"></div>
+  </div>
+
+  <div class="video-grid" style="margin-top:3px">
+    <div class="video-card reveal" onclick="openLightbox('video','Videos/Ai/ELIJAH.mp4')">
+      <video autoplay muted loop playsinline>
+        <source src="https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/Videos/Ai/ELIJAH.mp4" type="video/mp4">
+      </video>
+      <div class="video-card-overlay"><div class="small-play"></div></div>
+      <div class="video-card-info"><span>AI Video</span><h4>Elijah</h4></div>
+    </div>
+  </div>
+
+  <!-- Context card -->
+  <div style="margin-top:3px;background:var(--panel);padding:40px;border-left:2px solid var(--accent);display:grid;grid-template-columns:1fr 1fr;gap:40px;" class="reveal">
+    <div>
+      <div class="section-label" style="margin-bottom:16px;">About These Projects</div>
+      <p style="font-size:15px;line-height:1.8;color:var(--muted);">These AI-generated video projects explore narrative storytelling through artificial intelligence. I direct the creative vision — scripting scenes, designing characters, and guiding the AI generation process to produce cinematic results that match a specific aesthetic.</p>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:16px;">Tools & Process</div>
+      <div class="tech-tags" style="flex-wrap:wrap;gap:8px;display:flex;">
+        <span class="tech-tag accent-tag">Runway Gen-3</span>
+        <span class="tech-tag accent-tag">DALL·E 3</span>
+        <span class="tech-tag accent-tag">Claude (Anthropic)</span>
+        <span class="tech-tag accent-tag">Nano Banana Pro</span>
+        <span class="tech-tag">After Effects</span>
+        <span class="tech-tag">Premiere Pro</span>
+        <span class="tech-tag">Character Direction</span>
+        <span class="tech-tag">Scene Composition</span>
+        <span class="tech-tag">Sound Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Experience</div>
+  <div class="section-title reveal" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,7vw,96px);line-height:1;color:var(--white)">Work History</div>
+
+  <div class="exp-grid">
+    <div class="stats-stack reveal">
+      <div class="stat-item">
+        <div class="stat-num">16</div>
+        <div class="stat-label">Live LED Boards Built & Programmed</div>
+      </div>
+      <div class="stat-item" style="border-left-color:var(--accent2)">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Videos Produced & Edited</div>
+      </div>
+      <div class="stat-item" style="border-left-color:#888">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Websites Designed & Deployed</div>
+      </div>
+    </div>
+    <div class="exp-right reveal">
+      <div class="exp-item">
+        <div class="exp-year">2020 —<br>Present</div>
+        <div>
+          <div class="exp-role">Director of Video, Design & Animation</div>
+          <div class="exp-company">LevelUp Pickleball Club · Canonsburg, PA</div>
+          <div class="exp-desc">Full creative and technical ownership of a 16-court pickleball facility's media presence. Motion graphics, video production, 3D architectural renders, live LED display systems, web development, API integrations, and advertising campaigns.</div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-year">Prior</div>
+        <div>
+          <div class="exp-role">Motion Graphics — Pittsburgh Penguins</div>
+          <div class="exp-company">Via Daktronics Show Control · Pittsburgh, PA</div>
+          <div class="exp-desc">Created and managed graphics packages across all arena display formats — fascias, halos, puck boards, and video boards — for Pittsburgh Penguins game days and events.</div>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-year">Prior</div>
+        <div>
+          <div class="exp-role">Digital Media — Zoom Media</div>
+          <div class="exp-company">Zoom Media · Pittsburgh Area</div>
+          <div class="exp-desc">Operated Zoom Media's proprietary CMS across venue-based digital display networks. Managed content scheduling, format compliance, and delivery across multiple client locations.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left reveal">
+    <div class="section-label">Let's Work Together</div>
+    <div class="contact-headline">Let's<br>Make<br><span class="green">Something.</span></div>
+    <div class="contact-info">
+      <div class="contact-row">
+        <div class="contact-row-label">Phone</div>
+        <div class="contact-row-value"><a href="tel:4124015310">412.401.5310</a></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-label">Email</div>
+        <div class="contact-row-value"><a href="/cdn-cgi/l/email-protection#45163120352d202b372a262e322029292f24262e362a2b052228242c296b262a28"><span class="__cf_email__" data-cfemail="095a7d6c79616c677b666a627e6c656563686a627a6667496e64686065276a6664">[email&#160;protected]</span></a></div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-label">Location</div>
+        <div class="contact-row-value">McDonald, PA 15057</div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-label">FAA</div>
+        <div class="contact-row-value">Part 107 Certified Pilot</div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right reveal">
+    <div class="section-label">Send a Message</div>
+    <form class="contact-form" onsubmit="handleForm(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" placeholder="Your name" required>
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Subject</label>
+        <input type="text" placeholder="What's the project?">
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SJ<span>.</span> Digital Media</div>
+  <div class="footer-copy">© 2025 Stephen Jackson. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="/cdn-cgi/l/email-protection#9ecdeafbeef6fbf0ecf1fdf5e9fbf2f2f4fffdf5edf1f0def9f3fff7f2b0fdf1f3">Email</a>
+    <a href="tel:4124015310">Phone</a>
+    <a href="#hero">Top ↑</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" id="lightboxInner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+    <div id="lightboxContent"></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const BASE = 'https://pub-8df978f2820a40eb821a94b97162f4b9.r2.dev/';
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+revealEls.forEach(el => observer.observe(el));
+
+// LIGHTBOX
+function openLightbox(type, path) {
+  const lb = document.getElementById('lightbox');
+  const content = document.getElementById('lightboxContent');
+  const url = BASE + path;
+  if (type === 'video') {
+    content.innerHTML = `<video controls autoplay style="width:100%;max-height:80vh;display:block"><source src="${url}" type="video/mp4"></video>`;
+  } else {
+    content.innerHTML = `<img src="${url}" style="width:100%;max-height:85vh;object-fit:contain;display:block">`;
+  }
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (e && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox-close')) return;
+  const lb = document.getElementById('lightbox');
+  lb.classList.remove('active');
+  document.getElementById('lightboxContent').innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({target: document.getElementById('lightbox')}); });
+
+// FORM
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = '#c8f530';
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// KIOSK
+function activateKiosk() {
+  const frame = document.getElementById('kioskFrame');
+  const shield = document.getElementById('kioskShield');
+  if (frame) frame.style.pointerEvents = 'auto';
+  if (shield) shield.style.display = 'none';
+}
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+});
+
+function activateScoreboard(){
+  var c=document.getElementById('scoreController');
+  var s=document.getElementById('controllerShield');
+  if(c) c.style.pointerEvents='auto';
+  if(s) s.style.display='none';
+}
+window.addEventListener('load',function(){ initScoreboardFrames(); });
+
+function loadMore(sectionId) {
+  var wrap = document.getElementById('lm-wrap-' + sectionId);
+  var section = document.getElementById(sectionId);
+  var hidden = section.querySelectorAll('.hidden-card:not(.shown)');
+  var toShow = Array.from(hidden).slice(0, 6);
+  toShow.forEach(function(el) { el.classList.add('shown'); });
+  if (section.querySelectorAll('.hidden-card:not(.shown)').length === 0) {
+    var btn = wrap.querySelector('.load-more-btn');
+    btn.textContent = '✓ All Loaded';
+    btn.classList.add('all-loaded');
+    btn.onclick = null;
+  }
+}
+
+
+// HERO MOTION GRAPHIC — floating orbs + grid lines
+(function() {
+  var canvas = document.getElementById('heroCanvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W, H, particles = [], lines = [];
+  var ACCENT = [200, 245, 48];
+  var ACCENT2 = [245, 166, 35];
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Create particles
+  for (var i = 0; i < 55; i++) {
+    particles.push({
+      x: Math.random() * 1,
+      y: Math.random() * 1,
+      r: 0.5 + Math.random() * 2.5,
+      vx: (Math.random() - 0.5) * 0.00015,
+      vy: (Math.random() - 0.5) * 0.00015,
+      color: Math.random() > 0.7 ? ACCENT2 : ACCENT,
+      opacity: 0.1 + Math.random() * 0.5,
+      pulse: Math.random() * Math.PI * 2,
+      pulseSpeed: 0.008 + Math.random() * 0.012
+    });
+  }
+
+  // Static grid cross points
+  var crosses = [];
+  for (var gx = 0; gx <= 12; gx++) {
+    for (var gy = 0; gy <= 8; gy++) {
+      crosses.push({ x: gx / 12, y: gy / 8 });
+    }
+  }
+
+  function drawCross(x, y, size, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = 'rgba(200,245,48,1)';
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    ctx.moveTo(x - size, y); ctx.lineTo(x + size, y);
+    ctx.moveTo(x, y - size); ctx.lineTo(x, y + size);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function connectParticles() {
+    for (var i = 0; i < particles.length; i++) {
+      for (var j = i + 1; j < particles.length; j++) {
+        var dx = (particles[i].x - particles[j].x) * W;
+        var dy = (particles[i].y - particles[j].y) * H;
+        var dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 160) {
+          var alpha = (1 - dist / 160) * 0.12;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = 'rgba(200,245,48,1)';
+          ctx.lineWidth = 0.6;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x * W, particles[i].y * H);
+          ctx.lineTo(particles[j].x * W, particles[j].y * H);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+  }
+
+  var frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    frame++;
+
+    // Draw subtle grid crosses
+    crosses.forEach(function(c) {
+      var flicker = 0.02 + 0.03 * Math.sin(frame * 0.02 + c.x * 10 + c.y * 7);
+      drawCross(c.x * W, c.y * H, 4, flicker);
+    });
+
+    // Connect nearby particles with lines
+    connectParticles();
+
+    // Draw particles
+    particles.forEach(function(p) {
+      p.pulse += p.pulseSpeed;
+      var pulseScale = 1 + 0.3 * Math.sin(p.pulse);
+      var r = p.r * pulseScale;
+      var alpha = p.opacity * (0.7 + 0.3 * Math.sin(p.pulse));
+
+      // Glow
+      var grad = ctx.createRadialGradient(p.x*W, p.y*H, 0, p.x*W, p.y*H, r * 8);
+      grad.addColorStop(0, 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',' + alpha + ')');
+      grad.addColorStop(1, 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',0)');
+      ctx.beginPath();
+      ctx.arc(p.x*W, p.y*H, r * 8, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Core dot
+      ctx.beginPath();
+      ctx.arc(p.x*W, p.y*H, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + p.color[0] + ',' + p.color[1] + ',' + p.color[2] + ',' + Math.min(1, alpha * 2) + ')';
+      ctx.fill();
+
+      // Move
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = 1;
+      if (p.x > 1) p.x = 0;
+      if (p.y < 0) p.y = 1;
+      if (p.y > 1) p.y = 0;
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+</script>
+</body>
+</html>
