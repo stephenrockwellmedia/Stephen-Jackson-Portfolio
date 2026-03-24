@@ -45,6 +45,7 @@
     transition: transform 0.15s ease;
     mix-blend-mode: difference;
   }
+  @media (hover: none) { .cursor, .cursor-ring { display: none; } }
   .cursor-ring {
     width: 36px; height: 36px;
     border: 1px solid rgba(200,245,48,0.4);
@@ -946,22 +947,109 @@
 
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
+    /* NAV */
+    nav { padding: 16px 20px; }
     .nav-links { display: none; }
-    #hero { padding: 0 24px 60px; }
-    #about { grid-template-columns: 1fr; padding: 60px 24px; }
-    .portfolio-section { padding: 60px 24px; }
-    .video-grid { grid-template-columns: 1fr 1fr; }
+    .nav-cta { padding: 8px 16px; font-size: 10px; }
+
+    /* HERO */
+    #hero { padding: 80px 20px 60px; }
+    .hero-name { font-size: clamp(56px, 18vw, 120px); }
+    .hero-sub { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .hero-divider { display: none; }
+    .hero-tags { gap: 8px; }
+    .hero-scroll { display: none; }
+
+    /* ABOUT */
+    #about { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+
+    /* SOFTWARE STRIP */
+    .software-strip { padding: 0; }
+
+    /* SECTIONS */
+    .portfolio-section { padding: 60px 20px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+    /* VIDEO */
+    .video-hero { aspect-ratio: 16/9; }
+    .video-grid { grid-template-columns: 1fr; }
+    .video-hero-info h3 { font-size: 24px; }
+
+    /* MOTION */
     .mg-grid { grid-template-columns: 1fr 1fr; }
+    .mg-card.wide { grid-column: span 2; aspect-ratio: 16/9; }
+    .mg-card.tall { grid-row: span 1; aspect-ratio: 1; }
+
+    /* DESIGN */
     .design-masonry { columns: 2; }
+
+    /* PHOTO */
+    .photo-grid { grid-template-columns: 1fr 1fr; }
+    .photo-card:nth-child(1) { grid-column: span 2; }
+    .photo-card img { aspect-ratio: 4/3; }
+
+    /* CODE */
     .code-grid { grid-template-columns: 1fr; }
     .code-card-full { grid-column: span 1; grid-template-columns: 1fr; }
-    #contact { grid-template-columns: 1fr; padding: 60px 24px; }
-    .exp-grid { grid-template-columns: 1fr; }
-    .exp-item { grid-template-columns: 1fr; gap: 8px; }
-    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .code-card[style*="grid-column:span 2"],
+    .code-card[style*="grid-column: span 2"] { grid-column: span 1 !important; }
+
+    /* Scoreboard split */
+    [style*="grid-template-columns:1.5fr 1fr"],
+    [style*="grid-template-columns: 1.5fr 1fr"] { grid-template-columns: 1fr !important; }
+    [style*="height:700px"] { height: 320px !important; }
+    [style*="height:480px"] { height: 320px !important; }
+
+    /* CMS split */
+    [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+
+    /* Aspect ratio card video */
+    .code-card { padding: 24px 20px; }
+    .code-card h3 { font-size: 24px; }
+
+    /* EXPERIENCE */
+    #experience { padding: 60px 20px; }
+    .exp-grid { grid-template-columns: 1fr; gap: 40px; }
+    .exp-item { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
+    .stats-stack { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+    .stat-item { flex: 1; min-width: 120px; padding: 20px; }
+    .stat-num { font-size: 36px; }
+
+    /* CONTACT */
+    #contact { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+    .contact-headline { font-size: clamp(48px, 14vw, 80px); }
+    .form-row { grid-template-columns: 1fr; }
+
+    /* FOOTER */
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 20px; }
+
+    /* LOAD MORE */
+    .load-more-btn { padding: 12px 28px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-name { font-size: 52px; }
+    .section-title { font-size: 48px; }
+    .mg-grid { grid-template-columns: 1fr; }
+    .mg-card.wide { grid-column: span 1; aspect-ratio: 16/9; }
     .photo-grid { grid-template-columns: 1fr; }
     .photo-card:nth-child(1) { grid-column: span 1; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .design-masonry { columns: 1; }
+    .video-grid { grid-template-columns: 1fr; }
+    .stats-stack { flex-direction: column; }
+    [style*="grid-template-columns:1.4fr 1fr"],
+    [style*="grid-template-columns: 1.4fr 1fr"] { grid-template-columns: 1fr !important; }
+    .code-card-label { font-size: 9px; }
+    nav { padding: 14px 16px; }
+    .portfolio-section { padding: 48px 16px; }
+    #about { padding: 48px 16px; }
+    #experience { padding: 48px 16px; }
+    #contact { padding: 48px 16px; }
+    footer { padding: 24px 16px; }
+    .hero-tags { display: none; }
+    .section-header { margin-bottom: 32px; }
   }
 
   /* ── LOAD MORE ── */
